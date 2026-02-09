@@ -1,0 +1,20 @@
+services:
+  nlu-mt-cuda13:
+    build: .
+    image: nlu-mt-cuda13
+    container_name: nlu_mt_cuda13
+    ports:
+      - "8888:8888"
+      - "5000:5000"
+    volumes:
+      - ./:/workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ipc: host
+    stdin_open: true
+    tty: true

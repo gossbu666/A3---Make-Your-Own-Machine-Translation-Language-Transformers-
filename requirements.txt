@@ -1,0 +1,10 @@
+jupyterlab
+ipywidgets
+matplotlib
+pandas
+scikit-learn
+spacy
+pythainlp
+datasets
+portalocker
+flask

@@ -1,0 +1,241 @@
+/* =============================================================================
+   THAI-ENGLISH TRANSLATION APP STYLES
+   ============================================================================= */
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Sarabun', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Container --- */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- Header --- */
+.header {
+    text-align: center;
+    color: white;
+    padding: 30px 0;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* --- Cards --- */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    color: #333;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+/* --- Input Section --- */
+.input-section textarea {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-family: 'Sarabun', sans-serif;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.input-section textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.input-section textarea::placeholder {
+    color: #999;
+}
+
+#translate-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#translate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+#translate-btn:active {
+    transform: translateY(0);
+}
+
+#translate-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Output Section --- */
+.result-box {
+    min-height: 80px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.result-box .placeholder-text {
+    color: #999;
+    font-style: italic;
+}
+
+.result-box .translation-text {
+    color: #333;
+    font-weight: 500;
+}
+
+/* --- Tokens Section --- */
+.tokens-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .tokens-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.token-box h3 {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.token-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.token {
+    padding: 6px 12px;
+    background: #e8f4fd;
+    color: #1976d2;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-family: 'Sarabun', monospace;
+}
+
+.token-box:last-child .token {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+/* --- Attention Section --- */
+.attention-description {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.attention-container {
+    text-align: center;
+    overflow-x: auto;
+}
+
+.attention-container img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Examples Section --- */
+.examples-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.example-btn {
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-family: 'Sarabun', sans-serif;
+    color: #667eea;
+    background: #f0f4ff;
+    border: 2px solid #667eea;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.example-btn:hover {
+    color: white;
+    background: #667eea;
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+.footer a {
+    color: white;
+    text-decoration: underline;
+}
+
+/* --- Loading Animation --- */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading {
+    animation: pulse 1.5s infinite;
+}
+
+/* --- Error State --- */
+.error-text {
+    color: #d32f2f;
+    font-weight: 500;
+}

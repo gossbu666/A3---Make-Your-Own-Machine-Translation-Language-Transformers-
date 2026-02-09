@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thai → English Translation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>TH Thai → English Translation GB</h1>
+            <p class="subtitle">Neural Machine Translation with {{ attention_type }} Attention</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <div class="card input-section">
+                <h2>Input (ภาษาไทย)</h2>
+                <textarea 
+                    id="thai-input" 
+                    placeholder="พิมพ์ประโยคภาษาไทยที่นี่..."
+                    rows="4"
+                ></textarea>
+                <button id="translate-btn" onclick="doTranslate()">Translate</button>
+            </div>
+
+            <!-- Output Section -->
+            <div class="card output-section">
+                <h2>Output (English)</h2>
+                <div id="translation-result" class="result-box">
+                    <p class="placeholder-text">Translation will appear here...</p>
+                </div>
+            </div>
+
+            <!-- Tokens Section -->
+            <div class="card tokens-section" id="tokens-section" style="display: none;">
+                <h2>Tokenization</h2>
+                <div class="tokens-grid">
+                    <div class="token-box">
+                        <h3>Source Tokens (Thai)</h3>
+                        <div id="source-tokens" class="token-list"></div>
+                    </div>
+                    <div class="token-box">
+                        <h3>Target Tokens (English)</h3>
+                        <div id="target-tokens" class="token-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attention Map Section -->
+            <div class="card attention-section" id="attention-section" style="display: none;">
+                <h2>Attention Map</h2>
+                <p class="attention-description">
+                    The attention map shows which Thai words the model focuses on 
+                    when generating each English word. Darker colors indicate higher attention.
+                </p>
+                <div class="attention-container">
+                    <img id="attention-image" src="" alt="Attention Map">
+                </div>
+            </div>
+
+            <!-- Example Sentences -->
+            <div class="card examples-section">
+                <h2>Example Sentences</h2>
+                <div class="examples-grid">
+                    <button class="example-btn" onclick="setExample('สวัสดีครับ')">สวัสดีครับ</button>
+                    <button class="example-btn" onclick="setExample('ฉันรักประเทศไทย')">ฉันรักประเทศไทย</button>
+                    <button class="example-btn" onclick="setExample('วันนี้อากาศดีมาก')">วันนี้อากาศดีมาก</button>
+                    <button class="example-btn" onclick="setExample('เขาไปโรงเรียนทุกวัน')">เขาไปโรงเรียนทุกวัน</button>
+                    <button class="example-btn" onclick="setExample('ขอบคุณมากครับ')">ขอบคุณมากครับ</button>
+                    <button class="example-btn" onclick="setExample('อาหารไทยอร่อยมาก')">อาหารไทยอร่อยมาก</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>AT82.05 Natural Language Understanding | Assignment 3</p>
+            <p>Seq2Seq with {{ attention_type }} Attention | 
+               <a href="https://github.com/vistec-AI/dataset-releases" target="_blank">Dataset: SCB-MT-EN-TH-2020</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+    async function doTranslate() {
+        const inputText = document.getElementById('thai-input').value.trim();
+        
+        if (!inputText) {
+            alert('กรุณาใส่ข้อความภาษาไทย');
+            return;
+        }
+        
+        const translateBtn = document.getElementById('translate-btn');
+        const resultBox = document.getElementById('translation-result');
+        const tokensSection = document.getElementById('tokens-section');
+        const attentionSection = document.getElementById('attention-section');
+        
+        translateBtn.disabled = true;
+        translateBtn.textContent = 'Translating...';
+        resultBox.innerHTML = '<p style="color: #999;">Translating...</p>';
+        
+        try {
+            const response = await fetch('/translate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: inputText })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                resultBox.innerHTML = '<p class="translation-text">' + data.translation + '</p>';
+                
+                // Show tokens
+                const srcContainer = document.getElementById('source-tokens');
+                const tgtContainer = document.getElementById('target-tokens');
+                srcContainer.innerHTML = '';
+                tgtContainer.innerHTML = '';
+                
+                data.source_tokens.forEach(function(t) {
+                    srcContainer.innerHTML += '<span class="token">' + t + '</span>';
+                });
+                data.target_tokens.forEach(function(t) {
+                    tgtContainer.innerHTML += '<span class="token">' + t + '</span>';
+                });
+                
+                tokensSection.style.display = 'block';
+                
+                // Show attention
+                if (data.attention_image) {
+                    document.getElementById('attention-image').src = 'data:image/png;base64,' + data.attention_image;
+                    attentionSection.style.display = 'block';
+                }
+            } else {
+                resultBox.innerHTML = '<p style="color: red;">Error: ' + data.error + '</p>';
+            }
+        } catch (error) {
+            resultBox.innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+        } finally {
+            translateBtn.disabled = false;
+            translateBtn.textContent = 'Translate';
+        }
+    }
+    
+    function setExample(text) {
+        document.getElementById('thai-input').value = text;
+        doTranslate();
+    }
+    </script>
+</body>
+</html>
