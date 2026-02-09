@@ -259,6 +259,48 @@ A3/
 ├── data/                        # Data directory
 └── models/                      # Model directory
 ```
+---
+
+## 📥 Model Weights Download
+
+Model weights (`.pt` files) are not included in this repository due to GitHub's file size limit (100MB).
+
+### Download from Google Drive:
+
+| File | Description | Size | Download |
+|------|-------------|------|----------|
+| `additive_attention_best.pt` | Best Additive Attention model | 276 MB | [📥 Download](https://drive.google.com/file/d/1b7axkYEMKS7jO-qZrRA718yVZK4jmQJz/view?usp=drive_link) |
+| `general_attention_best.pt` | Best General Attention model | 272 MB | [📥 Download](https://drive.google.com/file/d/1WZA5V6SmsVe62Chql9CuWSFUG-S0hKap/view?usp=drive_link) |
+| `vocab.pkl` | Vocabulary file | ~2 MB | [📥 Download](https://drive.google.com/file/d/1LaTfoS0qnlvlR_y-FmxUyrNiUZqMBySq/view?usp=drive_link) |
+
+### Setup Instructions:
+
+After downloading, place the files in the following locations:
+```bash
+A3/
+├── app/
+│   ├── additive_attention_best.pt  # ← Place here (for web app)
+│   └── vocab.pkl                    # ← Place here
+└── notebooks/
+    ├── additive_attention_best.pt  # ← Place here (for notebook)
+    ├── general_attention_best.pt   # ← Place here
+    └── vocab.pkl                    # ← Place here
+```
+
+### Quick Setup Commands:
+```bash
+# After downloading files to ~/Downloads/
+
+# For app
+cp ~/Downloads/additive_attention_best.pt app/
+cp ~/Downloads/vocab.pkl app/
+
+# For notebooks
+cp ~/Downloads/additive_attention_best.pt notebooks/
+cp ~/Downloads/general_attention_best.pt notebooks/
+cp ~/Downloads/vocab.pkl notebooks/
+```
+
 
 ---
 
